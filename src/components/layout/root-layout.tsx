@@ -1,4 +1,4 @@
-import { Outlet } from "@tanstack/react-router";
+import { HeadContent, Outlet } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Toaster } from "@/components/ui/sonner";
 import { AppShell, Main } from "@/components/layout/app-shell";
@@ -27,6 +27,7 @@ export function RootLayout() {
 
   return (
     <AppShell>
+      <HeadContent />
       <BackgroundArt darkMode={darkMode} />
 
       {/* Top nav — solid bg-nav over art; header + art stay put on scroll */}
@@ -41,7 +42,9 @@ export function RootLayout() {
         <AppFooter />
       </Main>
 
-      <Toaster position="top-right" closeButton />
+      {/* Theme is pinned to the app toggle; sonner's "system" default would
+          follow the OS and disagree with the hand-rolled app theme. */}
+      <Toaster position="top-right" closeButton theme={darkMode ? "dark" : "light"} />
     </AppShell>
   );
 }

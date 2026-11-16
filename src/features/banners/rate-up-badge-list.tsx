@@ -57,9 +57,7 @@ function RateUpBadgeList({
             {name}
           </Badge>
         ))}
-        {hiddenCount > 0 && (
-          <Badge className={cn(PILL_BASE, "text-muted-foreground")}>+{hiddenCount}</Badge>
-        )}
+        {hiddenCount > 0 && <Badge className={PILL_BASE}>+{hiddenCount}</Badge>}
       </XStack>
     </YStack>
   );

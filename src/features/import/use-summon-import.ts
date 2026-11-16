@@ -32,7 +32,22 @@ export function useSummonImport(profile: Profile) {
       });
       return true;
     } catch (err) {
-      const message = err instanceof Error ? err.message : "Import failed.";
+      // Low-level browser errors (fetch failures, unreadable responses) mean
+      // nothing to a player: map them to recoverable copy and log the original.
+      let message: string;
+      if (err instanceof Error && /failed to fetch|networkerror|load failed/i.test(err.message)) {
+        message = "Couldn't reach the import service. Check your connection and try again.";
+      } else if (err instanceof SyntaxError) {
+        message =
+          "The data wasn't valid JSON. Re-copy the response and try again, or use the Raw JSON tab.";
+      } else {
+        message = err instanceof Error ? err.message : "Import failed.";
+      }
+
+      if (message !== (err instanceof Error ? err.message : null)) {
+        console.error("Import failed:", err);
+      }
+
       setError(message);
       toast.error("Import failed", { description: message });
       return false;

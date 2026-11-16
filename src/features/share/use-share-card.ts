@@ -1,5 +1,4 @@
 import { useCallback, useRef, useState } from "react";
-import { toBlob } from "html-to-image";
 import { toast } from "sonner";
 
 import { CARD_WIDTH, CARD_HEIGHT } from "./share-card";
@@ -41,6 +40,8 @@ export function useShareCard() {
     setCapturing(true);
     try {
       await waitForImages(node);
+      // Loaded on first capture: html-to-image is large and only needed here.
+      const { toBlob } = await import("html-to-image");
       const blob = await toBlob(node, { width: CARD_WIDTH, height: CARD_HEIGHT, pixelRatio: 1 });
       if (!blob) throw new Error("Image capture returned no data.");
       await action(blob);

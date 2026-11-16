@@ -4,6 +4,19 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Pre-paint theme: apply .dark before first render so dark users never
+         see a cream flash. Mirrors the initializer in root-layout.tsx. -->
+    <script>
+      try {
+        var stored = localStorage.getItem("theme");
+        var dark =
+          stored === "dark" ||
+          (!stored && window.matchMedia("(prefers-color-scheme: dark)").matches);
+        document.documentElement.classList.toggle("dark", dark);
+      } catch (e) {}
+    </script>
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f4f0e2" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b1013" />
     <title>Memoria — Reverse: 1999 Summon Tracker</title>
   </head>
   <body>

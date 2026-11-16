@@ -59,7 +59,7 @@ function StepScreenshot({
           onError={handleError}
           className="h-full w-full object-cover transition-transform duration-300 hover:scale-105"
         />
-        <div className="absolute bottom-1.5 left-1.5 rounded-sm bg-black/75 px-1.5 py-0.5 text-[10px] font-medium text-white backdrop-blur-xs">
+        <div className="absolute bottom-1.5 left-1.5 rounded-sm bg-black/75 px-1.5 py-0.5 text-[11px] font-medium text-white backdrop-blur-xs">
           Step {stepNumber}
         </div>
       </div>
@@ -80,12 +80,12 @@ function StepScreenshot({
         <ImageIcon size={16} />
       </div>
       <span className="text-xs font-semibold text-foreground/90">{label}</span>
-      <span className="text-[10px] text-muted-foreground line-clamp-1">
+      <span className="text-[11px] text-muted-foreground line-clamp-1">
         Save file to{" "}
         <code className="rounded bg-muted px-1 py-0.5 text-foreground/80">{expectedFile}</code>
       </span>
       <div className="absolute top-1.5 left-1.5">
-        <Badge variant="outline" className="h-5 px-1.5 text-[9px]">
+        <Badge variant="outline" className="h-5 px-1.5 text-[11px]">
           Step {stepNumber} Mockup
         </Badge>
       </div>
@@ -221,7 +221,7 @@ export function ImportInstructions({ targetProfileName }: { targetProfileName: s
                   <div className="flex items-center justify-between">
                     <h3 className="font-semibold text-foreground">Run Marconi (Link Grabber)</h3>
                     {/* OS Toggle */}
-                    <div className="flex rounded-md bg-muted/60 p-0.5 text-[10px]">
+                    <div className="flex rounded-md bg-muted/60 p-0.5 text-[11px]">
                       <button
                         type="button"
                         onClick={() => setOs("windows")}
@@ -267,7 +267,7 @@ export function ImportInstructions({ targetProfileName }: { targetProfileName: s
                       {copied ? <Check size={13} className="text-success" /> : <Copy size={13} />}
                     </button>
                   </div>
-                  <span className="text-[10px] text-muted-foreground">
+                  <span className="text-[11px] text-muted-foreground">
                     Marconi automatically finds the game, grabs the URL, and copies it to your
                     clipboard.
                   </span>

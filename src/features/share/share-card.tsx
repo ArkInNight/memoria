@@ -153,11 +153,20 @@ function ShareCard({
 }) {
   const { hero, stats, recent, profileName, generatedAt } = data;
   const nameSize = hero && hero.name.length > 10 ? 68 : 96;
-  const statPriority = ["Total Summons", "Total Summons", "6★", "Win Rate", "Avg Pity"];
-  const displayStats = statPriority
-    .map((label) => stats.find((stat) => stat.label === label))
-    .filter((stat): stat is (typeof stats)[number] => Boolean(stat))
-    .slice(0, 3);
+  // De-duplicated by label: one cell per stat, so keys stay unique. Priority
+  // order surfaces each context's most meaningful stats first (Win Rate on
+  // the dashboard, Avg Pity on a banner).
+  const statPriority = ["Total Summons", "6★", "Win Rate", "Avg Pity", "5★"];
+  const seenLabels = new Set<string>();
+  const displayStats: typeof stats = [];
+  for (const label of statPriority) {
+    if (seenLabels.has(label)) continue;
+    const stat = stats.find((s) => s.label === label);
+    if (stat) {
+      seenLabels.add(label);
+      displayStats.push(stat);
+    }
+  }
 
   return (
     <div

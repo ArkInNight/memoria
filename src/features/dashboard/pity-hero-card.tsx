@@ -146,14 +146,16 @@ export function PityHeroCard({ status, bannerName, className }: PityHeroCardProp
           </div>
 
           <div className="flex justify-between text-[11px] text-muted-foreground">
-            <span>0</span>
+            <span className="whitespace-nowrap">0</span>
+            {/* Nudged toward the soft-pity marker on desktop; centered in the
+                flex row below sm so the caption can't wrap on narrow phones. */}
             <span
-              className="font-medium text-foreground/70"
-              style={{ marginLeft: `${Math.max(0, softPercent - 8)}%` }}
+              className="ml-(--soft-nudge) max-sm:ml-0 whitespace-nowrap font-medium text-foreground/70"
+              style={{ "--soft-nudge": `${Math.max(0, softPercent - 8)}%` } as React.CSSProperties}
             >
               Soft ({softPity})
             </span>
-            <span>Hard ({maxPity})</span>
+            <span className="whitespace-nowrap">Hard ({maxPity})</span>
           </div>
         </div>
       </div>

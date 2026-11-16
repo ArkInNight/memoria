@@ -3,4 +3,7 @@ import { ProfilesPage } from "@/features/profiles/profiles-page";
 
 export const Route = createFileRoute("/profiles")({
   component: ProfilesPage,
+  head: () => ({
+    meta: [{ title: "Profiles · Memoria" }],
+  }),
 });

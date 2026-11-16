@@ -22,9 +22,20 @@ export function JsonImportTab({ profile }: { profile: Profile }) {
     const succeeded = await runImport(async () => {
       if (!jsonText.trim()) throw new Error("Please enter JSON data first.");
 
-      const raw = extractPageData(JSON.parse(jsonText.trim()));
+      let parsed: unknown;
+      try {
+        parsed = JSON.parse(jsonText.trim());
+      } catch {
+        throw new Error(
+          "That text isn't valid JSON. Copy the full game response — including the outer { } — and paste it again."
+        );
+      }
+
+      const raw = extractPageData(parsed);
       if (!raw) {
-        throw new Error("Invalid JSON structure. It must contain a pageData array or a raw array.");
+        throw new Error(
+          "Valid JSON, but no summon records inside. It must contain a pageData array (or be the raw array itself)."
+        );
       }
       return parseRawSummons(raw);
     });

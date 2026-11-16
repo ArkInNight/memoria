@@ -32,7 +32,7 @@ export function ActiveBannersSection({ banners, selected, onSelect }: ActiveBann
       </div>
 
       {/* Snap-scroll deck on mobile, clean responsive grid on larger viewports */}
-      <div className="-mx-4 flex gap-3 overflow-x-auto px-4 pb-2 pt-1 scrollbar-thin snap-x snap-mandatory sm:mx-0 sm:grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 sm:overflow-visible sm:px-0">
+      <div className="-mx-4 flex gap-3 overflow-x-auto px-4 pb-2 pt-1 snap-x snap-mandatory sm:mx-0 sm:grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 sm:overflow-visible sm:px-0">
         {/* All Banners Tile */}
         <button
           type="button"
@@ -63,7 +63,7 @@ export function ActiveBannersSection({ banners, selected, onSelect }: ActiveBann
             <span className="text-xs font-semibold leading-tight text-foreground line-clamp-1">
               All Banners
             </span>
-            <span className="mt-0.5 text-[10px] text-muted-foreground">Combined history</span>
+            <span className="mt-0.5 text-[11px] text-muted-foreground">Combined history</span>
           </div>
         </button>
 
@@ -98,7 +98,7 @@ export function ActiveBannersSection({ banners, selected, onSelect }: ActiveBann
                     <Check size={12} strokeWidth={3} />
                   </span>
                 )}
-                <span className="absolute bottom-1.5 left-1.5 z-10 rounded-sm bg-black/70 px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wider text-white backdrop-blur-xs">
+                <span className="absolute bottom-1.5 left-1.5 z-10 rounded-sm bg-black/70 px-1.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-white backdrop-blur-xs">
                   {pool}
                 </span>
               </div>
@@ -107,7 +107,7 @@ export function ActiveBannersSection({ banners, selected, onSelect }: ActiveBann
                 <span className="text-xs font-semibold leading-tight text-foreground line-clamp-1">
                   {banner.name}
                 </span>
-                <span className="mt-0.5 text-[10px] text-muted-foreground truncate">
+                <span className="mt-0.5 text-[11px] text-muted-foreground truncate">
                   {banner.version ? `v${banner.version}` : label}
                 </span>
               </div>

@@ -7,7 +7,13 @@ import { cn } from "@/lib/utils";
  * when the table body should scroll vertically instead.
  */
 function TableScroll({ className, ...props }: React.ComponentProps<"div">) {
-  return <div data-slot="table-scroll" className={cn("overflow-x-auto", className)} {...props} />;
+  return (
+    <div
+      data-slot="table-scroll"
+      className={cn("scroll-fade-x overflow-x-auto", className)}
+      {...props}
+    />
+  );
 }
 
 export { TableScroll };

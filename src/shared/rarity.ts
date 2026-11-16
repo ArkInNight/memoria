@@ -29,8 +29,8 @@ export const RARITY_STYLE: Record<Rarity, RarityStyle> = {
     hex: "#a855f7",
   },
   4: {
-    badge: "bg-blue-500 hover:bg-blue-600 text-white font-semibold",
-    pill: "bg-blue-500 hover:bg-blue-600 text-white",
+    badge: "bg-blue-600 hover:bg-blue-700 text-white font-semibold",
+    pill: "bg-blue-600 hover:bg-blue-700 text-white",
     text: "text-[color:var(--rarity-4-text)]",
     gradient: "from-blue-400 via-blue-600 to-indigo-900",
     hex: "#3b82f6",
@@ -38,14 +38,14 @@ export const RARITY_STYLE: Record<Rarity, RarityStyle> = {
   3: {
     badge: "",
     pill: "",
-    text: "text-slate-500",
+    text: "text-[color:var(--rarity-3-text)]",
     gradient: "from-slate-400 via-slate-600 to-slate-800",
     hex: "#64748b",
   },
   2: {
     badge: "",
     pill: "",
-    text: "text-zinc-500",
+    text: "text-[color:var(--rarity-2-text)]",
     gradient: "from-zinc-500 via-zinc-700 to-zinc-900",
     hex: "#71717a",
   },

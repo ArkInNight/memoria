@@ -24,12 +24,27 @@ export function UrlImportTab({ profile }: { profile: Profile }) {
     const succeeded = await runImport(async () => {
       if (!url.trim()) throw new Error("Please enter a link first.");
 
-      const response = await fetch(PROXY_URL, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ url: url.trim() }),
-      });
-      const body = await response.json();
+      let response: Response;
+      try {
+        response = await fetch(PROXY_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ url: url.trim() }),
+        });
+      } catch {
+        throw new Error("Couldn't reach the import service. Check your connection and try again.");
+      }
+
+      let body: { error?: string } | null;
+      try {
+        body = (await response.json()) as { error?: string } | null;
+      } catch {
+        throw new Error(
+          response.ok
+            ? "The import service returned an unreadable response. Try again in a moment, or use the Raw JSON tab."
+            : `The import service failed (HTTP ${response.status}). Try again, or use the Raw JSON tab instead.`
+        );
+      }
 
       if (!response.ok) {
         throw new Error(
@@ -39,7 +54,11 @@ export function UrlImportTab({ profile }: { profile: Profile }) {
       }
 
       const raw = extractPageData(body);
-      if (!raw) throw new Error("Invalid data structure (no pageData).");
+      if (!raw) {
+        throw new Error(
+          "The response is missing valid summon data. The link may have expired — generate a new one from the game, or use the Raw JSON tab."
+        );
+      }
       return parseRawSummons(raw);
     });
 

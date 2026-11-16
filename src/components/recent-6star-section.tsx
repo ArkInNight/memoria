@@ -36,7 +36,7 @@ function Recent6StarSection({
                   rarity={6}
                   className="h-9 w-9 rounded-full"
                 />
-                <span className="text-[10px] font-semibold leading-none text-muted-foreground">
+                <span className="text-[11px] font-semibold leading-none text-muted-foreground">
                   Pity {summon.pity}
                 </span>
               </li>

@@ -38,6 +38,7 @@
   --color-secondary-foreground: var(--secondary-foreground);
   --color-secondary: var(--secondary);
   --color-primary-foreground: var(--primary-foreground);
+  --color-primary-emphasis: var(--primary-emphasis);
   --color-primary: var(--primary);
   --color-popover-foreground: var(--popover-foreground);
   --color-popover: var(--popover);
@@ -66,14 +67,11 @@
   --popover: #f7f3e6;
   --popover-foreground: #2b2117;
 
-  /* primary / primary-hover — dipertahankan, warna kuningan/kayu di kedua foto */
+  /* primary — dipertahankan, warna kuningan/kayu di kedua foto */
   --primary: #904b10;
   --primary-foreground: #fdf4e7;
-  --primary-hover: #b05e15;
-
-  /* secondary accent — sage/olive */
-  --secondary-accent: #5c7a52;
-  --secondary-accent-foreground: #f4f0e2;
+  /* darkest primary step; passes AA as text on primary-tinted chips (5.94:1) */
+  --primary-emphasis: #6f3a0a;
 
   --secondary: #e9e2c8;
   --secondary-foreground: #2b2117;
@@ -90,6 +88,8 @@
   --rarity-6-text: #725300;
   --rarity-5-text: #7135a8;
   --rarity-4-text: #1d5fa8;
+  --rarity-3-text: #5b6560;
+  --rarity-2-text: #6d6350;
 
   --border: rgba(144, 75, 16, 0.25);
   --border-panel: rgba(144, 75, 16, 0.35);
@@ -132,14 +132,11 @@
   --popover: #15171e;
   --popover-foreground: #f2f0ea;
 
-  /* primary / primary-hover — dipertahankan, warna kuningan/kayu di kedua foto */
+  /* primary — dipertahankan, warna kuningan/kayu di kedua foto */
   --primary: #d18442;
   --primary-foreground: #0b1013;
-  --primary-hover: #e09a58;
-
-  /* secondary accent baru — sage lebih terang agar terbaca di atas gelap */
-  --secondary-accent: #7fa06f;
-  --secondary-accent-foreground: #0b1013;
+  /* on dark surfaces primary itself is already AA-bright on tinted chips (5.55:1) */
+  --primary-emphasis: #d18442;
 
   --secondary: #1d1f27;
   --secondary-foreground: #e8e4da;
@@ -156,6 +153,8 @@
   --rarity-6-text: #f0c94e;
   --rarity-5-text: #d8a5ff;
   --rarity-4-text: #7eb6ff;
+  --rarity-3-text: #a0b5ae;
+  --rarity-2-text: #b8ac96;
 
   --border: rgba(203, 128, 66, 0.18);
   --border-panel: rgba(144, 75, 16, 0.45);
@@ -191,7 +190,7 @@
 
 @layer base {
   * {
-    @apply border-border outline-ring/50;
+    @apply border-border outline-ring;
   }
   body {
     @apply bg-background text-foreground;
@@ -208,8 +207,8 @@
   }
 
   ::selection {
-    background-color: rgba(144, 75, 16, 0.55);
-    color: #fff8ef;
+    background-color: var(--primary);
+    color: var(--primary-foreground);
   }
 
   * {
@@ -266,4 +265,26 @@
       min-width: 44px;
     }
   }
+
+  /* ── Reduced motion — shared gate for every CSS-driven animation ───────
+     Transitions collapse to instant state changes (end states still
+     communicate), looping effects (pulse, caret) run once, and entrances
+     from tw-animate-css and Radix data-state animations become instant.
+     JS-driven motion (recharts) honors the same preference via
+     src/shared/use-reduced-motion.ts. */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      transition-delay: 0ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
 }
+
+/* Focus rings render at full --ring (4.1:1 on both themes' surfaces,
+   above the 3:1 indicator bar); the /50 alpha the kit shipped with
+   measured ~1.9:1 and was raised system-wide. */

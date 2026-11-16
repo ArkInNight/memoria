@@ -54,7 +54,7 @@ export function EntityImage({
           <span className="text-white text-lg font-bold leading-tight drop-shadow-md line-clamp-2">
             {name}
           </span>
-          <span className="mt-1 text-[10px] uppercase tracking-widest text-white/50">
+          <span className="mt-1 text-[11px] uppercase tracking-widest text-white/50">
             Reverse: 1999
           </span>
         </div>
@@ -74,7 +74,7 @@ export function EntityImage({
     >
       <span className="text-white text-2xl font-extrabold drop-shadow-md">{initial}</span>
       {rarity != null && (
-        <span className="absolute bottom-0.5 right-1 text-[10px] font-bold text-white/90 drop-shadow">
+        <span className="absolute bottom-0 right-1 text-[11px] font-bold text-white/90 drop-shadow">
           {rarity}★
         </span>
       )}

@@ -27,7 +27,7 @@ function ImportResultAlerts({
       {error && (
         <Alert variant="destructive">
           <AlertTriangle />
-          <AlertTitle className="font-semibold">Import Error</AlertTitle>
+          <AlertTitle className="font-semibold">Import failed</AlertTitle>
           <AlertDescription className="mt-1 text-xs">{error}</AlertDescription>
         </Alert>
       )}

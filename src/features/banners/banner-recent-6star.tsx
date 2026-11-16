@@ -21,7 +21,7 @@ function BannerRecent6Star({
 
   return (
     <div className="flex items-center gap-2">
-      <span className="text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">
+      <span className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
         Recent 6★
       </span>
       <ul className="flex flex-wrap gap-x-1.5 gap-y-1">
@@ -29,7 +29,7 @@ function BannerRecent6Star({
           <li
             key={summon.id}
             title={`${summon.name} · ${summon.poolName} · Pity ${summon.pity}`}
-            className="flex w-10 flex-col items-center gap-0.5"
+            className="flex w-12 flex-col items-center gap-0.5"
           >
             <EntityImage
               name={summon.name}
@@ -37,7 +37,7 @@ function BannerRecent6Star({
               rarity={6}
               className="h-7 w-7 rounded-full"
             />
-            <span className="text-[9px] font-semibold leading-none text-muted-foreground whitespace-nowrap">
+            <span className="text-[11px] font-semibold leading-none text-muted-foreground whitespace-nowrap">
               Pity {summon.pity}
             </span>
           </li>

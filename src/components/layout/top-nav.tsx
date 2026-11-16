@@ -36,7 +36,7 @@ function NavLink({
       to={to}
       aria-label={label}
       title={label}
-      activeProps={{ className: "bg-primary/15 text-primary" }}
+      activeProps={{ className: "bg-primary/15 text-primary-emphasis" }}
       className={cn(
         "flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-2 rounded-sm px-3 py-2 text-sm font-medium text-muted-foreground transition hover:bg-muted hover:text-foreground sm:min-h-0 sm:justify-start",
         className

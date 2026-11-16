@@ -1,74 +1,32 @@
-import { Pie, PieChart } from "recharts";
+import { lazy, Suspense } from "react";
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import {
-  ChartContainer,
-  ChartLegend,
-  ChartLegendContent,
-  ChartTooltip,
-  ChartTooltipContent,
-  type ChartConfig,
-} from "@/components/ui/chart";
-import { RARITY_ORDER, rarityStyle, type Rarity } from "@/shared";
-import { Empty, EmptyDescription, EmptyHeader } from "@/components/ui/empty";
+import { Skeleton } from "@/components/ui/skeleton";
+import type { Rarity } from "@/shared";
 
-interface Slice {
-  rarity: Rarity;
-  name: string;
-  value: number;
-  fill: string;
-}
+/**
+ * recharts lives in its own chunk so route bundles stay lean; this entry
+ * resolves on first render. The fallback mirrors the final card (header +
+ * aspect-video body) so the page doesn't shift while the chunk streams in.
+ */
+const RarityPieChartView = lazy(() => import("./rarity-pie-chart-view"));
 
 function RarityPieChart({ data }: { data: { rarity: Rarity; count: number }[] }) {
-  const slices: Slice[] = RARITY_ORDER.reduce<Slice[]>((result, rarity) => {
-    const item = data.find((d) => d.rarity === rarity);
-
-    if (item?.count) {
-      result.push({
-        rarity,
-        name: `${rarity} Star`,
-        value: item.count,
-        fill: rarityStyle(rarity).hex,
-      });
-    }
-
-    return result;
-  }, []);
-  const chartConfig: ChartConfig = Object.fromEntries(
-    slices.map((slice) => [
-      slice.name,
-      {
-        label: slice.name,
-        color: slice.fill,
-      },
-    ])
-  );
-
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle>Rarity</CardTitle>
-      </CardHeader>
-
-      <CardContent>
-        {slices.length > 0 ? (
-          <ChartContainer config={chartConfig}>
-            <PieChart>
-              <Pie data={slices} dataKey="value" nameKey="name" strokeWidth={2} />
-
-              <ChartTooltip content={<ChartTooltipContent />} />
-              <ChartLegend content={<ChartLegendContent nameKey="name" />} />
-            </PieChart>
-          </ChartContainer>
-        ) : (
-          <Empty className="min-h-50 p-0">
-            <EmptyHeader>
-              <EmptyDescription>No summon data yet.</EmptyDescription>
-            </EmptyHeader>
-          </Empty>
-        )}
-      </CardContent>
-    </Card>
+    <Suspense
+      fallback={
+        <Card>
+          <CardHeader>
+            <CardTitle>Rarity</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <Skeleton className="aspect-video w-full" />
+          </CardContent>
+        </Card>
+      }
+    >
+      <RarityPieChartView data={data} />
+    </Suspense>
   );
 }
 
